@@ -1,8 +1,8 @@
 const $ = id => document.getElementById(id);
 
 // Etiqueta del corte histórico de los bloques de Rubro 08 y Rubro 09. ÚNICO lugar a cambiar cada mes.
-const CORTE_LABEL = "Ene–Nov";          // Rubro 08 y 09
-const B5_CORTE = "Ene–Nov";             // Ranking histórico (Bloque 02)
+const CORTE_LABEL = "Ene–Dic";          // Rubro 08 y 09
+const B5_CORTE = "Ene–Dic";             // Ranking histórico (Bloque 02)
 
 const fmt  = n => Math.round(n || 0).toLocaleString("es-PE");
 const fmtS = n => "S/ " + fmt(n);
@@ -551,7 +551,7 @@ function b5Filas(anio) {
   } else if (B5_HIST && B5_HIST.datos[String(anio)]) {
     const d = B5_HIST.datos[String(anio)].munis;
     base = Object.keys(d).map(id => ({ id, nombre: (nombres[id] || id).toUpperCase(),
-                                       pia: d[id].pia, pim: d[id].pim, rec: d[id].enenov }));
+                                       pia: d[id].pia, pim: d[id].pim, rec: d[id].enedic }));
   }
   if (!base) return null;
   return base.map(f => ({ ...f, pct: f.pim > 0 ? f.rec / f.pim * 100 : null, esMPL: f.id === MPL_ID }));
@@ -605,7 +605,7 @@ function renderB5Linea() {
       return f ? f.rec : null;
     }
     const m = B5_HIST.datos[String(a)].munis[b5Muni];
-    return m ? m.enenov : null;
+    return m ? m.enedic : null;
   });
   const idxAct = años.indexOf(ANIO_ACTUAL);
   const nombre = (B5_HIST.municipalidades[b5Muni] || "").toUpperCase();
